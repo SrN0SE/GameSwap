@@ -1,0 +1,84 @@
+{
+  "hash": "17d90576",
+  "configHash": "d7f2a3fb",
+  "lockfileHash": "5c925ecd",
+  "browserHash": "d9bba036",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "a6da137c",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "45e817d7",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "364efd63",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "6cb1b54b",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "7d11a816",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "eb033f08",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "c677c529",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "_xhr-chunk-BssbKpiR": {
+      "file": "_xhr-chunk-BssbKpiR.js",
+      "isDynamicEntry": false
+    },
+    "common-Bk8dY3mj": {
+      "file": "common-Bk8dY3mj.js",
+      "isDynamicEntry": false
+    },
+    "core-CrX611nm": {
+      "file": "core-CrX611nm.js",
+      "isDynamicEntry": false
+    },
+    "createObject-Bvx-WZQx": {
+      "file": "createObject-Bvx-WZQx.js",
+      "isDynamicEntry": false
+    },
+    "from-DcXRCjFd": {
+      "file": "from-DcXRCjFd.js",
+      "isDynamicEntry": false
+    },
+    "http-WM1pOVfh": {
+      "file": "http-WM1pOVfh.js",
+      "isDynamicEntry": false
+    },
+    "objectSpread2-7HcptuV8": {
+      "file": "objectSpread2-7HcptuV8.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-B7CtmQ6Q": {
+      "file": "platform-browser-B7CtmQ6Q.js",
+      "isDynamicEntry": false
+    }
+  }
+}

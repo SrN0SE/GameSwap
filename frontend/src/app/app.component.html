@@ -1,0 +1,527 @@
+<div class="page-shell">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 28" width="36" height="26" fill="none">
+          <path
+            d="M12 6C7.58 6 4 9.58 4 14s3.58 8 8 8h5"
+            stroke="#2dd4bf"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M14 11l3 3-3 3"
+            stroke="#2dd4bf"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M28 22c4.42 0 8-3.58 8-8s-3.58-8-8-8h-5"
+            stroke="#34d399"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M26 17l-3-3 3-3"
+            stroke="#34d399"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <span class="brand-name">GameSwap</span>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="search"
+        placeholder="Buscar jogos, consoles ou itens..."
+        [value]="swapService.searchQuery()"
+        (input)="onSearchInput($event)"
+        aria-label="Buscar jogos, consoles ou itens"
+      />
+    </div>
+
+    <button type="button" class="btn-cta" (click)="toggleCreateForm()">
+      {{ showCreateForm() ? 'Fechar anúncio' : 'Anunciar' }}
+    </button>
+  </header>
+
+  @if (swapService.feedbackMessage(); as msg) {
+    <div class="feedback-banner" role="status">
+      <span>{{ msg }}</span>
+      <button type="button" class="btn-ghost" (click)="swapService.clearFeedback()">
+        Dispensar
+      </button>
+    </div>
+  }
+
+  @if (showCreateForm()) {
+    <section class="panel create-panel" aria-label="Novo anúncio">
+      <h2>Publicar novo item no GameSwap</h2>
+      <div class="form-grid">
+        <label>
+          Título do jogo ou item
+          <input
+            type="text"
+            [(ngModel)]="newListing.title"
+            placeholder="Ex.: Guardiões da Galáxia - PS5"
+          />
+        </label>
+
+        <label>
+          Modalidade
+          <select [(ngModel)]="newListing.type">
+            @for (t of listingTypes; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Plataforma
+          <select [(ngModel)]="newListing.platform">
+            @for (p of platforms; track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Categoria
+          <input type="text" [(ngModel)]="newListing.category" placeholder="RPG, Corrida..." />
+        </label>
+
+        <label>
+          Valor de referência (R$)
+          <input type="number" min="0" [(ngModel)]="newListing.price" />
+        </label>
+
+        <label>
+          Estilo visual do card
+          <select [(ngModel)]="newListing.accentTheme">
+            @for (th of themes; track th.value) {
+              <option [value]="th.value">{{ th.label }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="full-span">
+          Descrição curta
+          <input
+            type="text"
+            [(ngModel)]="newListing.subtitle"
+            placeholder="Ex.: Mídia física completa, sem riscos, aceita troca"
+          />
+        </label>
+
+        <label class="full-span">
+          Imagem do item (caminho em /imagens/... ou escolha um arquivo)
+          <input
+            type="text"
+            [(ngModel)]="newListing.imageUrl"
+            placeholder="/imagens/cristais-reino.jpeg"
+          />
+          <input type="file" accept="image/*" (change)="onFileSelected($event, 'listing')" />
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <label class="checkbox-inline">
+          <input type="checkbox" [(ngModel)]="newListing.acceptsTrade" />
+          Também aceita propostas de Troca / Match
+        </label>
+        <button type="button" class="btn-primary" (click)="createListing()">
+          Publicar anúncio
+        </button>
+      </div>
+    </section>
+  }
+
+  <main class="main-content">
+    <section class="hero-header">
+      <div>
+        <span class="eyebrow">Vitrine da semana · Compra, Venda e Troca</span>
+        <h1>A estante dos jogadores, aberta para troca.</h1>
+        <p>
+          Compre, venda ou proponha trocas diretas (estilo match) com itens do seu
+          inventário em um ambiente feito para a comunidade gamer.
+        </p>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filtrar por modalidade">
+        @for (filter of typeFilters; track filter) {
+          <button
+            type="button"
+            class="pill-btn"
+            [class.active]="swapService.selectedType() === filter"
+            (click)="swapService.setTypeFilter(filter)"
+          >
+            {{ filter }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <div class="platform-bar" role="group" aria-label="Filtrar por plataforma">
+      <span class="platform-label">Plataforma:</span>
+      @for (plat of platformFilters; track plat) {
+        <button
+          type="button"
+          class="chip-btn"
+          [class.active]="swapService.selectedPlatform() === plat"
+          (click)="swapService.setPlatformFilter(plat)"
+        >
+          {{ plat }}
+        </button>
+      }
+    </div>
+
+    <section class="cards-grid" aria-label="Anúncios disponíveis">
+      @for (item of swapService.filteredListings(); track item.id) {
+        <article class="listing-card">
+          <div class="art-box" [attr.data-theme]="item.accentTheme">
+            <span class="badge-type" [attr.data-type]="item.type">{{ item.type }}</span>
+
+            @if (hasValidImage(item)) {
+              <img
+                class="card-photo"
+                [src]="item.imageUrl"
+                [alt]="item.title"
+                (error)="onImageError(item.id)"
+              />
+            } @else {
+              <div class="art-graphic" aria-hidden="true">
+                @switch (item.accentTheme) {
+                  @case ('collectible') {
+                    <svg viewBox="0 0 120 72" width="110" height="66" fill="none">
+                      <polygon
+                        points="60,8 96,30 82,64 38,64 24,30"
+                        stroke="#5eead4"
+                        stroke-width="2.5"
+                        fill="rgba(45,212,191,0.14)"
+                      />
+                      <polygon
+                        points="60,18 82,32 72,56 48,56 38,32"
+                        stroke="#99f6e4"
+                        stroke-width="1.6"
+                      />
+                    </svg>
+                  }
+                  @case ('racing') {
+                    <svg viewBox="0 0 120 72" width="110" height="66" fill="none">
+                      <path
+                        d="M14 48h92"
+                        stroke="#38bdf8"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M24 34h70l10 14H18l6-14z"
+                        stroke="#2dd4bf"
+                        stroke-width="2.4"
+                        fill="rgba(45,212,191,0.12)"
+                      />
+                      <circle cx="36" cy="50" r="7" fill="#0d1f26" stroke="#5eead4" stroke-width="2.2" />
+                      <circle cx="84" cy="50" r="7" fill="#0d1f26" stroke="#5eead4" stroke-width="2.2" />
+                    </svg>
+                  }
+                  @case ('medal') {
+                    <svg viewBox="0 0 120 72" width="110" height="66" fill="none">
+                      <path
+                        d="M46 10l14 18 14-18"
+                        stroke="#fbbf24"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="60"
+                        cy="44"
+                        r="17"
+                        fill="rgba(245,158,11,0.16)"
+                        stroke="#fbbf24"
+                        stroke-width="2.5"
+                      />
+                      <polygon
+                        points="60,33 63,40 71,41 65,46 67,54 60,50 53,54 55,46 49,41 57,40"
+                        fill="#fbbf24"
+                      />
+                    </svg>
+                  }
+                  @default {
+                    <svg viewBox="0 0 120 72" width="110" height="66" fill="none">
+                      <path
+                        d="M60 12l24 14v18c0 12-10 20-24 24-14-4-24-12-24-24V26l24-14z"
+                        stroke="#34d399"
+                        stroke-width="2.4"
+                        fill="rgba(16,185,129,0.14)"
+                      />
+                      <path d="M60 22v32M48 36h24" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                  }
+                }
+              </div>
+            }
+
+            <span class="platform-tag">{{ item.platform }}</span>
+          </div>
+
+          <div class="card-body">
+            <div class="meta-line">
+              <span>{{ item.category }}</span>
+              <span>·</span>
+              <span>{{ item.platform }}</span>
+            </div>
+
+            <h2 class="card-title">{{ item.title }}</h2>
+            <p class="card-subtitle">{{ item.subtitle }}</p>
+
+            <div class="price-row">
+              <strong class="price-value">{{ formatCurrency(item.price) }}</strong>
+              <span class="trade-hint">
+                {{ item.acceptsTrade ? 'Aceita troca' : 'Venda direta' }}
+              </span>
+            </div>
+
+            <div class="seller-row">
+              <span>{{ item.sellerName }}</span>
+              <span>★ {{ item.rating.toFixed(1) }} · {{ item.tradesCount }} trocas</span>
+            </div>
+
+            <div class="card-actions">
+              @if (item.type === 'Troca' || item.acceptsTrade) {
+                <button type="button" class="btn-primary" (click)="openTradeModal(item)">
+                  Propor troca
+                </button>
+              }
+
+              <button type="button" class="btn-secondary" (click)="handleDirectAction(item)">
+                {{ item.type === 'Venda' ? 'Comprar' : 'Negociar' }}
+              </button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          Nenhum anúncio encontrado com os filtros atuais.
+        </div>
+      }
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel">
+        <h3>Seu inventário para troca</h3>
+        <p class="panel-muted">
+          Clique em um item para escolher uma imagem antes de anunciar na vitrine.
+        </p>
+
+        @if (preparingInventoryItem(); as invTarget) {
+          <div class="inv-image-box">
+            <div class="inv-image-header">
+              <strong>Anunciar: {{ invTarget.title }}</strong>
+              <span>{{ invTarget.platform }} · {{ formatCurrency(invTarget.estimatedValue) }}</span>
+            </div>
+
+            <div class="preset-chips">
+              @for (preset of presetImages; track preset.label) {
+                <button
+                  type="button"
+                  class="chip-btn"
+                  [class.active]="inventoryPublishImageUrl === preset.path"
+                  (click)="inventoryPublishImageUrl = preset.path"
+                >
+                  {{ preset.label }}
+                </button>
+              }
+            </div>
+
+            <label class="modal-field">
+              Caminho em /imagens/... ou URL da imagem
+              <input
+                type="text"
+                [(ngModel)]="inventoryPublishImageUrl"
+                placeholder="/imagens/cristais-reino.jpeg"
+              />
+            </label>
+
+            <label class="modal-field">
+              Ou enviar arquivo do computador
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onFileSelected($event, 'inventory')"
+              />
+            </label>
+
+            @if (inventoryPublishImageUrl.trim()) {
+              <img
+                class="inv-preview-img"
+                [src]="inventoryPublishImageUrl.trim()"
+                [alt]="invTarget.title"
+              />
+            }
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn-secondary"
+                (click)="cancelInventoryPublish()"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                class="btn-primary"
+                (click)="confirmInventoryPublish()"
+              >
+                Anunciar agora
+              </button>
+            </div>
+          </div>
+        }
+
+        <ul class="simple-list">
+          @for (inv of swapService.inventory(); track inv.id) {
+            <li
+              class="inventory-clickable"
+              role="button"
+              tabindex="0"
+              (click)="startInventoryPublish(inv)"
+              (keydown.enter)="startInventoryPublish(inv)"
+            >
+              <div>
+                <strong>{{ inv.title }}</strong>
+                <span>{{ inv.platform }} · {{ inv.condition }} · Escolher foto e anunciar</span>
+              </div>
+              <span class="inv-val">{{ formatCurrency(inv.estimatedValue) }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Propostas de troca / match ({{ swapService.proposals().length }})</h3>
+        <p class="panel-muted">Acompanhe as trocas propostas com itens do seu inventário.</p>
+        @if (swapService.proposals().length === 0) {
+          <p class="empty-inline">Nenhuma proposta enviada ainda. Clique em "Propor troca" em um anúncio.</p>
+        } @else {
+          <ul class="simple-list">
+            @for (prop of swapService.proposals(); track prop.id) {
+              <li>
+                <div>
+                  <strong>{{ prop.listingTitle }}</strong>
+                  <span>
+                    Oferecendo: {{ prop.offeredItem.title }}
+                    @if (prop.extraCash > 0) {
+                      + {{ formatCurrency(prop.extraCash) }}
+                    }
+                  </span>
+                </div>
+                <span class="status-pill">{{ prop.status }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="panel">
+        <h3>Carrinho e negociações ({{ swapService.cartItems().length }})</h3>
+        <p class="panel-muted">
+          Total em compras abertas: <strong>{{ formatCurrency(swapService.cartTotal()) }}</strong>
+        </p>
+        @if (swapService.cartItems().length === 0) {
+          <p class="empty-inline">
+            Nenhum item ainda. Clique em "Comprar" ou "Negociar" em algum anúncio.
+          </p>
+        } @else {
+          <ul class="simple-list">
+            @for (order of swapService.cartItems(); track order.id) {
+              <li class="order-item">
+                <div class="order-top">
+                  <strong>{{ order.title }}</strong>
+                  <span class="status-pill" [class.done]="order.status === 'Concluído'">
+                    {{ order.status }}
+                  </span>
+                </div>
+
+                <div class="order-bottom">
+                  <span class="order-meta">
+                    {{ order.kind }} · {{ order.platform }} · {{ order.sellerName }} ·
+                    {{ formatCurrency(order.price) }}
+                  </span>
+
+                  <div class="order-actions">
+                    @if (order.status !== 'Concluído') {
+                      <button
+                        type="button"
+                        class="btn-mini btn-mini-primary"
+                        (click)="swapService.completeCartItem(order.id)"
+                      >
+                        Concluir
+                      </button>
+                    }
+                    <button
+                      type="button"
+                      class="btn-mini btn-mini-danger"
+                      (click)="swapService.removeCartItem(order.id)"
+                    >
+                      Remover
+                    </button>
+                  </div>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+  </main>
+
+  @if (tradeModalListing(); as target) {
+    <div class="modal-backdrop" (click)="closeTradeModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <h3>Propor troca — {{ target.title }}</h3>
+        <p class="panel-muted">
+          Anunciante: <strong>{{ target.sellerName }}</strong> · Valor de referência:
+          <strong>{{ formatCurrency(target.price) }}</strong>
+        </p>
+
+        <label class="modal-field">
+          Escolha um item do seu inventário
+          <select [(ngModel)]="selectedInventoryId">
+            @for (inv of swapService.inventory(); track inv.id) {
+              <option [value]="inv.id">
+                {{ inv.title }} ({{ inv.platform }} · Est. {{ formatCurrency(inv.estimatedValue) }})
+              </option>
+            }
+          </select>
+        </label>
+
+        <label class="modal-field">
+          Complemento em dinheiro (opcional, R$)
+          <input type="number" min="0" [(ngModel)]="extraCash" />
+        </label>
+
+        <label class="modal-field">
+          Mensagem para o jogador
+          <textarea
+            rows="2"
+            [(ngModel)]="proposalNote"
+            placeholder="Ex.: Item completo, podemos combinar a troca."
+          ></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" (click)="closeTradeModal()">
+            Cancelar
+          </button>
+          <button type="button" class="btn-primary" (click)="confirmTradeProposal()">
+            Enviar proposta de match
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

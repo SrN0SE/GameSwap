@@ -14,7 +14,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 18,
     accentTheme: 'collectible',
     acceptsTrade: true,
-    imageUrl: '/imagens/cristais-reino.jpeg',
+    imageUrl: 'imagens/cristais-reino.jpeg',
   },
   {
     id: 'lst-2',
@@ -29,7 +29,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 11,
     accentTheme: 'racing',
     acceptsTrade: false,
-    imageUrl: '/imagens/velocidade-fantasma.jpeg',
+    imageUrl: 'imagens/velocidade-fantasma.jpeg',
   },
   {
     id: 'lst-3',
@@ -44,7 +44,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 24,
     accentTheme: 'medal',
     acceptsTrade: true,
-    imageUrl: '/imagens/medalha-ouro.jpeg',
+    imageUrl: 'imagens/medalha-ouro.jpeg',
   },
   {
     id: 'lst-4',
@@ -59,7 +59,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 9,
     accentTheme: 'rpg',
     acceptsTrade: true,
-    imageUrl: '/imagens/laminas-crepusculo.jpeg',
+    imageUrl: 'imagens/laminas-crepusculo.jpeg',
   },
   {
     id: 'lst-5',
@@ -74,7 +74,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 15,
     accentTheme: 'collectible',
     acceptsTrade: true,
-    imageUrl: '/imagens/portatil-neon.jpeg',
+    imageUrl: 'imagens/portatil-neon.jpeg',
   },
   {
     id: 'lst-6',
@@ -89,7 +89,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 21,
     accentTheme: 'medal',
     acceptsTrade: true,
-    imageUrl: '/imagens/amuleto-dragao.jpeg',
+    imageUrl: 'imagens/amuleto-dragao.jpeg',
   },
   {
     id: 'lst-7',
@@ -104,7 +104,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 7,
     accentTheme: 'racing',
     acceptsTrade: false,
-    imageUrl: '/imagens/protocolo-cibersombra.jpeg',
+    imageUrl: 'imagens/protocolo-cibersombra.jpeg',
   },
   {
     id: 'lst-8',
@@ -119,7 +119,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 14,
     accentTheme: 'racing',
     acceptsTrade: true,
-    imageUrl: '/imagens/controle-carbono.jpeg',
+    imageUrl: 'imagens/controle-carbono.jpeg',
   },
   {
     id: 'lst-9',
@@ -134,7 +134,7 @@ export const INITIAL_LISTINGS: ListingItem[] = [
     tradesCount: 19,
     accentTheme: 'rpg',
     acceptsTrade: true,
-    imageUrl: '/imagens/grimorio-runas.jpeg',
+    imageUrl: 'imagens/grimorio-runas.jpeg',
   },
 ];
 

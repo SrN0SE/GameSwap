@@ -50,15 +50,15 @@ export class AppComponent {
   ];
   readonly presetImages: { label: string; path: string }[] = [
     { label: 'Sem imagem', path: '' },
-    { label: 'Cristais', path: '/imagens/cristais-reino.jpeg' },
-    { label: 'Corrida', path: '/imagens/velocidade-fantasma.jpeg' },
-    { label: 'Medalha', path: '/imagens/medalha-ouro.jpeg' },
-    { label: 'Lâminas', path: '/imagens/laminas-crepusculo.jpeg' },
-    { label: 'Portátil', path: '/imagens/portatil-neon.jpeg' },
-    { label: 'Amuleto', path: '/imagens/amuleto-dragao.jpeg' },
-    { label: 'Capacete', path: '/imagens/protocolo-cibersombra.jpeg' },
-    { label: 'Controle', path: '/imagens/controle-carbono.jpeg' },
-    { label: 'Grimório', path: '/imagens/grimorio-runas.jpeg' },
+    { label: 'Cristais', path: 'imagens/cristais-reino.jpeg' },
+    { label: 'Corrida', path: 'imagens/velocidade-fantasma.jpeg' },
+    { label: 'Medalha', path: 'imagens/medalha-ouro.jpeg' },
+    { label: 'Lâminas', path: 'imagens/laminas-crepusculo.jpeg' },
+    { label: 'Portátil', path: 'imagens/portatil-neon.jpeg' },
+    { label: 'Amuleto', path: 'imagens/amuleto-dragao.jpeg' },
+    { label: 'Capacete', path: 'imagens/protocolo-cibersombra.jpeg' },
+    { label: 'Controle', path: 'imagens/controle-carbono.jpeg' },
+    { label: 'Grimório', path: 'imagens/grimorio-runas.jpeg' },
   ];
 
   readonly tradeModalListing = signal<ListingItem | null>(null);

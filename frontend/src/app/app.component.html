@@ -118,11 +118,11 @@
         </label>
 
         <label class="full-span">
-          Imagem do item (caminho em /imagens/... ou escolha um arquivo)
+          Imagem do item (caminho em imagens/... ou escolha um arquivo)
           <input
             type="text"
             [(ngModel)]="newListing.imageUrl"
-            placeholder="/imagens/cristais-reino.jpeg"
+            placeholder="imagens/cristais-reino.jpeg"
           />
           <input type="file" accept="image/*" (change)="onFileSelected($event, 'listing')" />
         </label>
@@ -338,11 +338,11 @@
             </div>
 
             <label class="modal-field">
-              Caminho em /imagens/... ou URL da imagem
+              Caminho em imagens/... ou URL da imagem
               <input
                 type="text"
                 [(ngModel)]="inventoryPublishImageUrl"
-                placeholder="/imagens/cristais-reino.jpeg"
+                placeholder="imagens/cristais-reino.jpeg"
               />
             </label>
 
